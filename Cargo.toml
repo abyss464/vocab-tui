@@ -1,0 +1,25 @@
+[package]
+name = "vocab-tui"
+version = "0.1.0"
+edition = "2021"
+description = "终端里的间隔重复(遗忘曲线)背单词工具:发音、拼写、LLM 词根讲解、学习统计"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/abyss464/vocab-tui"
+readme = "README.md"
+keywords = ["tui", "vocabulary", "spaced-repetition", "flashcards", "english"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+ratatui = "0.28"
+crossterm = "0.28"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+anyhow = "1"
+chrono = { version = "0.4", features = ["clock"] }
+directories = "5"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+
+[profile.release]
+opt-level = 2
